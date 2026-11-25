@@ -558,6 +558,8 @@ function bootConfig() {
 }
 
 function requireToken() {
+  // a token kept in the repo's .env works however the CLI is called, not only through bin/mon
+  if (!process.env[REF.tokenEnvVar]) try { process.loadEnvFile(path.join(__dirname, '.env')); } catch {}
   TOKEN = resolveToken({ env: process.env[REF.tokenEnvVar], saved: readSavedToken() });
   if (!TOKEN) {
     console.error(

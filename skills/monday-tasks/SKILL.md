@@ -14,7 +14,7 @@ The `mon.js` CLI wraps the monday.com GraphQL API and hides the fiddly bits (sta
 node "$CLAUDE_PLUGIN_ROOT/mon.js" <command> [args]
 ```
 
-(If you installed via `git clone` + `install.sh`, that path was replaced with your clone path at install time.) The CLI needs a monday API token (from `mon.js login`, the `monday_api_key` env var, or a `.env`). It acts **as the user it belongs to**, so every status change, assignee, update, comment, and description is that user speaking.
+(If you installed via `git clone` + `install.sh`, that path was replaced with your clone path at install time, and `install.sh` also links a `mon` launcher into your PATH: when `mon` is there, run `mon <command> [args]`; it loads the repo's `.env`.) The CLI needs a monday API token (from `mon.js login`, the `monday_api_key` env var, or a `.env`). It acts **as the user it belongs to**, so every status change, assignee, update, comment, and description is that user speaking.
 
 **Setting up, or "No monday token found":** ask the user to run `node "$CLAUDE_PLUGIN_ROOT/mon.js" setup` themselves in a terminal (print the command with the real path filled in). It asks for the token with hidden input, then the boards to track, and turns on session links. Never ask them to paste the token into the chat, and never pass it as an argument: that puts the secret in the transcript and shell history. If they'd rather pick boards here, once the token is saved run `mon.js init` to list boards, ask which, and run `mon.js setup --boards <id,id> --yes`.
 

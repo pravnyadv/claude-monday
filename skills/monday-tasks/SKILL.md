@@ -60,7 +60,7 @@ The CLI's error messages say which of these to run. Do the re-sync and retry rat
 ### Things worth knowing
 
 - **An update/post is NOT the item description.** A URL like `.../pulses/<itemId>/posts/<updateId>` is one update; read it (text + images) with `update-get <updateId>` and `update-images <updateId> [outDir]`. `desc-get` reads the item's description, a separate document. To reply UNDER an existing update as a threaded comment, use `reply <updateId> "<html>|@file.html"` (not `update`/`comment`, which post a new top-level update).
-- **`desc-set` REPLACES the whole description**; there is no append. Subitems cannot be reordered through the API.
+- **`desc-set` REPLACES the whole description**; there is no append. It takes a plain path to a markdown file (`desc-set <itemId> desc.md`), never `@file` or HTML: those print "description updated" and save nothing, so read it back with `desc-get`. Subitems cannot be reordered through the API.
 - **Mentions:** a plain `@Name` typed as text in monday does not ping anyone; the CLI's `@First` / `@{Full Name}` expansion is what makes it a real mention. `comment` is an alias of `update`.
 - **Time tracking** can be read (`get --full` shows the total) but not written through the API.
 - **Do not use the claude.ai monday.com integration** (`mcp__*_monday_com__*`) for writes if you rely on posting as a specific user, it authenticates as a different account. The `mon.js` token is the single source of who posts.

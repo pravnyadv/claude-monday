@@ -17,6 +17,7 @@ semantic versioning.
   through monday's multipart `/file` endpoint. Only a 429 is retried, since an upload may have landed.
 - `like <updateId>` / `unlike <updateId>`: like or unlike an update or reply.
 - `resume --model <model>`: start or resume the task's session on that model (e.g. `sonnet` for a routine fix).
+- `get --json`: carries `parentId`, the main item of a subitem (null for a main item).
 - `mine --json`: each item now carries `url`, `group`, `updatedAt` and `parentId`, and each unanswered mention its `itemUrl`,
   so a dashboard can link, hide subitems and finished groups, and show age without more queries.
 - `get --json`: the item's `creator` and `createdAt`, from monday's own record (activity logs only reach back a few months).

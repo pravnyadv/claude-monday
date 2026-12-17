@@ -1158,7 +1158,7 @@ const cmds = {
     const full = !!FLAGS.full;
     const n = Number(FLAGS.updates || (full ? 5 : 0));
     const d = await api(
-      `query($id:[ID!]){ items(ids:$id){ id name url created_at creator{ name } group{title} board{id name} column_values{ id type text column{ title } }
+      `query($id:[ID!]){ items(ids:$id){ id name url created_at creator{ name } parent_item{ id } group{title} board{id name} column_values{ id type text column{ title } }
         ${n ? `updates(limit:${n}){ ${UPDATE_FIELDS} }` : ''} } }`,
       { id: [String(itemId)] }
     );
@@ -1172,7 +1172,7 @@ const cmds = {
       if (c.text) log(`  ${c.column?.title || c.id}${full ? ` (${c.id}, ${c.type})` : ''}${role ? ' [' + role + ']' : ''}: ${c.text}`);
       return { id: c.id, type: c.type, title: c.column?.title || c.id, text: c.text, role };
     });
-    const out = { id: String(it.id), name: it.name, url: it.url, createdAt: it.created_at || null, creator: it.creator?.name || null, board: { id: String(it.board.id), name: it.board.name }, group: it.group?.title, columns: cols.filter((c) => c.text) };
+    const out = { id: String(it.id), name: it.name, url: it.url, createdAt: it.created_at || null, creator: it.creator?.name || null, parentId: it.parent_item?.id ? String(it.parent_item.id) : null, board: { id: String(it.board.id), name: it.board.name }, group: it.group?.title, columns: cols.filter((c) => c.text) };
     if (full) {
       out.emptyColumns = cols.filter((c) => !c.text).map((c) => ({ id: c.id, type: c.type, title: c.title }));
       log(`  (empty: ${out.emptyColumns.map((c) => `${c.title} (${c.id})`).join(', ')})`);
